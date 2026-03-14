@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Link Shortener</title>
+
+<script>
+
+async function redirect() {
+
+    let path = window.location.pathname.replace("/", "");
+
+    if(path === ""){
+        document.body.innerHTML = "<h2>My Link Shortener</h2>";
+        return;
+    }
+
+    try{
+
+        let response = await fetch("/links.json");
+        let data = await response.json();
+
+        if(data[path]){
+            window.location.href = data[path];
+        }
+        else{
+            document.body.innerHTML = "<h2>Link not found</h2>";
+        }
+
+    }catch(e){
+        document.body.innerHTML = "<h2>Error loading links</h2>";
+    }
+
+}
+
+window.onload = redirect;
+
+</script>
+
+</head>
+
+<body>
+Loading...
+
+</body>
+</html>
